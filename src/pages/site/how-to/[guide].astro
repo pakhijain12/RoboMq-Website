@@ -1,0 +1,31 @@
+---
+import Site from "../../../h2r/layouts/Site.astro";
+import Icon from "../../../h2r/components/Icon.astro";
+import { base } from "../../../h2r/data/site";
+import { guides } from "../../../h2r/data/guides";
+export const getStaticPaths = () => guides.map((g) => ({ params: { guide: g.slug }, props: { g } }));
+const { g } = Astro.props, same = guides.filter((x) => x.group === g.group), n = same.indexOf(g);
+const next = [1, 2, 3].map((k) => same[(n + k) % same.length]);
+---
+<Site title={`${g.title} setup guide | RoboMQ`} page="how-to">
+  <section class="top"><div class="wrap">
+    <a class="gback" href={`${base}/how-to`}>All guides</a>
+    <div class="split"><h1>Connect Hire2Retire to {g.title}</h1><p class="lead">{g.lead}</p></div>
+    <div class="gd">
+      <aside><h2>Before you start</h2><ul>{g.need.map((x) => <li><Icon name="check" /><p>{x}</p></li>)}</ul></aside>
+      <div><h2>Set it up</h2><ol>{g.steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol></div>
+    </div>
+    {g.note && <div class="gnote"><Icon name="bell" /><div><h3>Good to know</h3><p>{g.note}</p></div></div>}
+  </div></section>
+  <section class="wrap"><h2>More guides</h2><ul class="gnext">{next.map((x) => <li><a href={`${base}/how-to/${x.slug}`}><h3>{x.title}</h3></a></li>)}</ul></section>
+</Site>
+<style is:global>
+  .gback { display: inline-block; margin-bottom: 1rem; padding-block: .4rem; color: #0F6DB4; font-weight: 700; text-decoration: none; } .gback::before { content: "←"; margin-right: .5em; } .gback:hover { text-decoration: underline; }
+  .gd { display: grid; grid-template-columns: 1fr 1.7fr; gap: 1.1rem; align-items: start; margin-top: 2rem; } .gd > * { padding: 1.75rem clamp(1.35rem, 3vw, 2.25rem); border-radius: 1.5rem; } .gd aside { position: sticky; top: 7.5rem; background: #EDF4FC; } .gd > div { background: #fff; box-shadow: 0 1.5rem 3rem -1.75rem #0D327059, 0 0 0 1px #E3EBF8; }
+  .gd aside ul { margin-top: .8rem; } .gd aside li { display: grid; grid-template-columns: 24px 1fr; gap: .8rem; padding: .6rem 0; } main .gd aside .icon { width: 24px; height: 24px; margin-top: .1rem; stroke: #0F6DB4; stroke-width: 2.25; } .gd p { overflow-wrap: anywhere; text-wrap: pretty; }
+  .gd ol { margin-top: 1.4rem; counter-reset: g; } .gd ol li { counter-increment: g; position: relative; padding: 0 0 1.6rem 3.75rem; } .gd ol li:last-child { padding-bottom: 0; } .gd ol li::before { content: counter(g); position: absolute; left: 0; top: -.35rem; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #0F6DB4; color: #fff; font-weight: 700; } .gd ol li:not(:last-child)::after { content: ""; position: absolute; left: 19px; top: 1rem; bottom: 0; width: 2px; background: #D8E2F6; } .gd ol p { margin-top: .3rem; }
+  .gnote { display: flex; gap: 1.1rem; margin-top: 1.1rem; padding: 1.35rem clamp(1.35rem, 3vw, 2.25rem); border: 1px solid #D8E2F6; border-radius: 1.25rem; background: #fff; } main .gnote .icon { flex: none; width: 28px; height: 28px; stroke: #0F6DB4; } .gnote div { min-width: 0; } .gnote p { margin-top: .2rem; overflow-wrap: anywhere; }
+  .gnext { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-top: 1.5rem; } .gnext a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 100%; padding: 1.2rem 1.4rem; border: 1px solid #D8E2F6; border-radius: 1.25rem; background: #fff; text-decoration: none; transition: border-color .25s; } .gnext a::after { content: "→"; color: #0F6DB4; font-weight: 700; transition: transform .25s; } .gnext a:hover { border-color: #0F6DB4; } .gnext a:hover::after { transform: translateX(.25rem); }
+  .mo .gd > * { animation: rise .7s backwards; } .mo .gd > div { animation-delay: .12s; }
+  @media (max-width: 62rem) { .gd, .gnext { grid-template-columns: minmax(0, 1fr); } .gd aside { position: static; } }
+</style>

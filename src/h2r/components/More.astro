@@ -1,0 +1,52 @@
+---
+import Icon from "./Icon.astro";
+const { part } = Astro.props, live = "https://www.robomq.io", tab = { target: "_blank", rel: "noopener" };
+const life = [
+  ["user-plus", "Joiners", "A new employee is added in HR", ["Creates the profile and email", "Assigns access by role", "Adds them to the org chart", "Opens service desk tickets"]],
+  ["refresh-cw", "Movers", "A role or profile changes in HR", ["Updates access and groups", "Updates third-party access", "Updates the org chart", "Notifies teams for equipment"]],
+  ["log-out", "Leavers", "An employee is offboarded in HR", ["Ends the account and groups", "Revokes access and privileges", "Converts email to a shared mailbox", "Assigns OneDrive to the manager"]],
+];
+const day = [["HR", ["Offer accepted", "HR onboarding"]], ["IT", ["Account created", "Laptop prepared and shipped"]]];
+const voices = [
+  ["RoboMQ has been a key partner in Topgolf’s growth.", "Johnny Bynum", "Director of Innovation and Architecture, Topgolf"],
+  ["They’re knowledgeable and helpful throughout any upgrade request we have for our connector.", "Joel Banta", "Corporate Knowledge Manager, Trideum Corporation"],
+  ["They release new features on a regular basis and listen to customer requests for new features.", "Matt Litchfield", "CIO, American Elevator Group"],
+];
+const safe = [["SOC 2", "Systems and organizational controls"], ["HIPAA HITECH", "For the healthcare industry"], ["GDPR", "For EU, UK and Swiss customers"], ["DPF", "Data Privacy Framework"]];
+const shops = [["Microsoft AppSource", "https://appsource.microsoft.com/en/marketplace/apps?search=RoboMQ"], ["Azure Marketplace", "https://azuremarketplace.microsoft.com/en-au/marketplace/apps?search=RoboMQ"]];
+---
+{part === "life" && <section class="wrap">
+  <div class="split"><h2>One update in HR. The rest is automatic.</h2><p>See what Hire2Retire does when someone joins, moves or leaves.</p></div>
+  <ul class="lf mr">{life.map(([i, t, w, l], n) => <li style={`--n:${n}`}><Icon name={i} /><h3>{t}</h3><p>{w}</p><ul>{l.map((x, k) => <li style={`--k:${k}`}>{x}</li>)}</ul></li>)}</ul>
+  <div class="demo mr"><Icon name="play" /><div><h3>Watch the <span class="nb">10-minute</span> mini demo</h3><p>See joiners, movers and leavers handled with zero touch.</p></div><a class="btn" href="/site/video-guide">Watch a live demo</a></div>
+</section>}
+{part === "day" && <section class="wrap fd">
+  <div><h2>Ready for work on day one</h2><p>While HR onboards your new hire, IT creates the account and ships the laptop at the same time.</p></div>
+  <div class="lanes mr">{day.map(([w, l], n) => <div class="lane" style={`--n:${n}`}><b>{w}</b>{l.map((x) => <button type="button" aria-pressed="false" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') !== 'true')">{x}</button>)}</div>)}<div class="ready"><Icon name="laptop" /><h3>Day one</h3></div></div>
+</section>}
+{part === "trust" && <>
+  <section class="wrap"><h2>Hear from our customers</h2><ul class="vo mr">{voices.map(([q, n, r], k) => <li style={`--n:${k}`}><p>“{q}”</p><div><b>{n}</b><small>{r}</small></div></li>)}</ul></section>
+  <section class="wrap tr">
+    <div><h2>Security you can check</h2><dl class="sf mr">{safe.map(([t, d], k) => <div style={`--n:${k}`}><dt>{t}</dt><dd>{d}</dd></div>)}</dl></div>
+    <div class="ms mr"><Icon name="handshake" /><h3>Proud to partner with Microsoft</h3><p>Find Hire2Retire in both Microsoft stores.</p>{shops.map(([t, h]) => <a class="go" href={h} {...tab}>{t}</a>)}</div>
+  </section>
+</>}
+<style is:global>
+  .lf { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 2.5rem; border-radius: 1.5rem; background: #fff; box-shadow: 0 1.5rem 3rem -1.75rem #0D327059, 0 0 0 1px #E3EBF8; }
+  .lf > li { padding: 1.75rem; } .lf > li + li { border-left: 1px solid #E3EBF8; } .lf .icon, .ms .icon { stroke: #0F6DB4; } .lf h3 { margin-top: .9rem; } .lf > li > p { font-size: 1rem; }
+  .lf ul { margin-top: 1rem; } .lf ul li { position: relative; padding: .35rem 0 .35rem 1.75rem; font-size: 1rem; font-weight: 600; color: #0D3270; } .lf ul li::before { content: ""; position: absolute; left: .2rem; top: .75rem; width: .8rem; height: .4rem; border: solid #0F6DB4; border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+  .demo { display: flex; align-items: center; gap: 1.25rem; margin-top: 1.1rem; padding: 1.1rem 1.5rem; border-radius: 1.5rem; background: #EDF4FC; } .demo div { flex: 1; } .demo .icon { flex: none; stroke: #0F6DB4; }
+  .fd { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2rem clamp(2rem, 5vw, 5rem); align-items: center; } .fd > div > p { margin-top: 1rem; }
+  .lanes { display: grid; grid-template-columns: 1fr 8.5rem; gap: .9rem 0; } .lane { grid-column: 1; position: relative; display: grid; grid-template-columns: 2.5rem 1fr 1.25fr; gap: .75rem; align-items: center; padding: .9rem 1.5rem .9rem 1.1rem; border-radius: 1.1rem 0 0 1.1rem; background: #EDF4FC; } .lane b { color: #0D3270; }
+  .lane button { padding: .7rem .9rem; border-radius: .8rem; background: #fff; color: #0D3270; font-size: 1rem; line-height: 1.3; font-weight: 600; box-shadow: 0 .4rem 1rem -.5rem #0D327040; } .lane button { min-height: 44px; border: 1px solid #C3D8EE; font-family: inherit; text-align: left; cursor: pointer; transition: background .3s, color .3s, border-color .3s; } .lane button:hover { border-color: #0F6DB4; } .lane button[aria-pressed=true] { background: #0F6DB4; border-color: #0F6DB4; color: #fff; }
+  .ready { grid-column: 2; grid-row: 1 / 3; display: grid; place-content: center; justify-items: center; gap: .5rem; border-radius: 0 1.25rem 1.25rem 0; background: #0D3270; } .ready h3 { color: #fff; } .ready .icon { stroke: #fff; }
+  .vo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-top: 1.75rem; } .vo li { display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; padding: 1.5rem; border-radius: 1.5rem; background: #F5F8FF; } .vo p { font-size: 1.1rem; line-height: 1.5; font-weight: 600; color: #0D3270; } .vo b, .vo small { display: block; } .vo b { color: #0F6DB4; } .vo small { font-size: .95rem; }
+  .tr { display: grid; grid-template-columns: 1.7fr 1fr; gap: 2rem clamp(2rem, 5vw, 4rem); align-items: center; } .sf { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; margin-top: 1.5rem; } .sf > div { padding: 1rem 0; border-top: 1px solid #D8E2F6; } .sf dt { font-size: 1.15rem; font-weight: 700; color: #0D3270; }
+  .ms { padding: 1.75rem; border-radius: 1.5rem; background: #EDF4FC; } .ms h3 { margin-top: .75rem; } .ms .go { display: table; margin-top: .75rem; }
+  .mo .mr:not(.in) :is(.lane, .ready) , .mo .mr:not(.in) > :is(li, div, dl), .mo .mr:not(.in) ul li, .mo .mr:not(.in) .lane button { opacity: 0; }
+  .mo .mr.in > :is(li, div) { animation: mrup .7s calc(var(--n, 0) * .15s) both cubic-bezier(.2,.8,.2,1); } .mo .mr.in ul li { animation: mrin .4s calc(.4s + var(--n) * .35s + var(--k) * .12s) both; } .mo .mr.in .lane button { animation: mrin .5s .5s both cubic-bezier(.2,.8,.2,1); } .mo .mr.in .lane button:last-child { animation-delay: 1s; } .mo .mr.in .ready { animation: mrin .6s 1.6s both; }
+  @keyframes mrup { from { opacity: 0; transform: translateY(1.75rem); } } @keyframes mrin { from { opacity: 0; transform: translateX(-1rem); } }
+  @media (max-width: 62rem) { .fd, .tr { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 48rem) { .lf, .vo { grid-template-columns: minmax(0, 1fr); } .lf > li + li { border: 0; border-top: 1px solid #E3EBF8; } .demo { flex-wrap: wrap; } .demo div { flex: 1 1 60%; } }
+  @media (max-width: 34rem) { .lanes { grid-template-columns: minmax(0, 1fr); } .lane { grid-template-columns: 1fr 1fr; border-radius: 1.1rem; padding: 1rem; } .lane b { grid-column: 1 / -1; } .ready { grid-column: 1; grid-row: auto; padding: 1rem; border-radius: 1.1rem; } .sf { grid-template-columns: minmax(0, 1fr); } }
+</style>

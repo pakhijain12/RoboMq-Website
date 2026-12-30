@@ -1,0 +1,19 @@
+---
+import Icon from "./Icon.astro";
+import Switches from "./Switches.astro";
+---
+<div class="scene" data-stage="0">
+  <div class="say">
+    <p data-t="say">James joins. Access switches on.</p>
+    <div class="seg" role="group" aria-label="Choose what happens in HR">
+      <button type="button" data-go aria-pressed="true">Joins</button><button type="button" data-go aria-pressed="false">Changes role</button><button type="button" data-go aria-pressed="false">Leaves</button>
+      <button type="button" class="hold" aria-label="Pause animation"><Icon name="pause" /><Icon name="play" /></button>
+    </div>
+  </div>
+  <div class="play">
+    <div class="slip"><small>Your HR system</small><p class="who"><i aria-hidden="true">JM</i>James Miller</p>
+      <dl><div><dt>Status</dt><dd><span data-t="status">Starting</span></dd></div><div><dt>Job</dt><dd><span data-t="job">Sales associate</span></dd></div><div><dt>Team</dt><dd><span data-t="team">Sales</span></dd></div></dl></div>
+    <div class="wire" aria-hidden="true"><i></i></div>
+    <div class="slip"><small>Access in IT, set by Hire2Retire</small><Switches items={[["Account", 1], ["Email", 1], ["Licenses", 1], ["Sales group", 1], ["Marketing group", 0]]} /></div>
+  </div>
+</div>

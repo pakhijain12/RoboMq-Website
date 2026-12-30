@@ -1,0 +1,29 @@
+---
+import "../styles/h2r.css";
+import Header from "../components/Header.astro";
+import { base, pages, webinars, email } from "../data/site";
+const { title, page } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="topbar"><p>Watch past webinars covering real customer use cases in Identity, Access and JML Automation</p><a href={webinars}>Watch Webinars</a></div>
+    <main id="top">
+      <Header page={page} />
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="ask"><h2>Give every new hire a better first day</h2><a class="btn" href={`${base}/contact`}>Talk to a Specialist</a></div>
+        <div class="foot"><img src="/h2r/logo.png" alt="RoboMQ" width="534" height="134" /><nav aria-label="Footer">{pages.map(([p, t]) => <a href={`${base}/${p}`}>{t}</a>)}<a href={`mailto:${email}`}>{email}</a></nav></div>
+        <p class="fine">RoboMQ is not affiliated with, endorsed by or officially connected to any of the HR systems shown here. All product and company names are trademarks of their owners and are used for identification only.</p>
+      </div>
+    </footer>
+    <script is:inline src="/h2r/site.js"></script>
+  </body>
+</html>

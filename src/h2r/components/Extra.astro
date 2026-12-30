@@ -1,0 +1,71 @@
+---
+import Site from "../layouts/Site.astro";
+import Icon from "./Icon.astro";
+import { base, email } from "../data/site";
+import { webinars } from "../data/library";
+const { page } = Astro.props, tab = { target: "_blank", rel: "noopener" };
+const top = {
+  partners: ["Grow your business with RoboMQ", "Offer your customers one product that connects HR, IT and access."],
+  webinars: ["See Hire2Retire in action", "Real customer use cases for joiners, movers and leavers."],
+  news: ["News and press", "Product launches and awards from RoboMQ."],
+  "roi-calculator": ["What could automation save you?", "Enter your own numbers. The result updates as you type."],
+  "video-guide": ["Watch Hire2Retire work", "A short guide to what happens when HR makes a change."],
+}[page];
+const types = [["rocket", "Refer or resell", "Introduce customers and earn a referral bonus, or sell RoboMQ as a reseller."], ["workflow", "System integrators", "Use RoboMQ to build business solutions for your clients."], ["layers", "OEM and technology", "Bring RoboMQ together with your own product."]];
+const offer = [["users", "HR systems", "ADP, Workday, UKG, Paylocity and more"], ["network", "Identity", "Active Directory, Entra ID and Google Workspace"], ["headset", "Service desks", "ServiceNow, Jira, Freshservice and more"]];
+const stores = [["Microsoft AppSource", "https://appsource.microsoft.com/en/marketplace/apps?search=RoboMQ"], ["Azure Marketplace", "https://azuremarketplace.microsoft.com/en-au/marketplace/apps?search=RoboMQ"]];
+const wire = "https://www.newswire.com/news/";
+const news = [["2024", "Hire2Retire recognized as a High Performer in G2’s Summer 2024 Reports", base + "/customers"], ["2023", "Major product enhancements to Hire2Retire in Phase 4.2 and 4.3", wire + "robomq-launches-major-product-enhancements-to-hire2retire-in-phase-4-2-21942895"], ["2022", "Paycom HCM is now supported on Hire2Retire", "https://www.globenewswire.com/news-release/2022/08/03/2491724/0/en/Paycom-HCM-is-Now-Supported-on-RoboMQ-Hire2Retire-Employee-Lifecycle-and-Identity-Provisioning-Platform.html"], ["2022", "Version 2.0 of Hire2Retire launches", wire + "robomq-launches-version-2-0-of-hire2retire-employee-lifecycle-and-21691908"]];
+const asks = [["people", "Joiners, movers and leavers a year", 300, 10, 3000, 10], ["hours", "Hours of HR and IT work for each one", 4, 1, 20, 1], ["rate", "Cost of one hour of work ($)", 50, 10, 200, 5]];
+const seen = [["Someone joins", "Accounts, licenses and access are ready."], ["Someone changes role", "Old access goes and new access arrives."], ["Someone leaves", "Accounts and access are switched off."]];
+const more = [["presentation", "Webinars", "Longer sessions with real use cases.", base + "/webinars"], ["play", "YouTube", "Every RoboMQ video in one place.", "https://www.youtube.com/channel/UCbgGrNg27jzB1z2uuT1FzKw"], ["workflow", "How it works", "Prefer to read? See each step.", base + "/how-it-works"]];
+const ext = (h) => (h.startsWith("http") ? tab : {});
+---
+<Site title={`${top[0]} | RoboMQ`} page={page}>
+  <section class="top"><div class="wrap">
+    <div class="split"><h1>{top[0]}</h1><p class="lead">{top[1]}</p></div>
+
+    {page === "partners" && <><ul class="x3 ex">{types.map(([i, t, d]) => <li class="xc"><span><Icon name={i} /></span><h3>{t}</h3><p>{d}</p></li>)}</ul>
+      <div class="xbar"><h3>Tell us how you would like to work together</h3><a class="btn" href={`mailto:${email}?subject=RoboMQ%20partnership`}>Become a partner</a></div></>}
+
+    {page === "webinars" && <a class="xbig" href={base + "/webinars/automate-jml-to-identity"}><i><Icon name="play" /></i><div><h2>Automate joiner, mover and leaver to identity</h2><p>Hosted by Bramh Gupta, CEO of RoboMQ</p><b class="go">See this webinar</b></div></a>}
+
+    {page === "news" && <ol class="xnews ex">{news.map(([y, t, h]) => <li><a href={h} {...ext(h)}><b>{y}</b><h3>{t}</h3><span class="go">{h.startsWith("http") ? "Read" : "See reviews"}</span></a></li>)}</ol>}
+
+    {page === "roi-calculator" && <div class="xroi" id="roi">
+      <div>{asks.map(([k, t, v, a, z, s]) => <label>{t}<span><input type="range" data-roi={k} min={a} max={z} step={s} value={v} aria-label={t} /><input type="number" data-roi={k} min="0" value={v} /></span></label>)}</div>
+      <div><p>You could save each year</p><output data-out="save">$36,000</output><dl><div><dt>Cost today</dt><dd data-out="now">$60,000</dd><i style="--w:1"></i></div><div><dt>With automation</dt><dd data-out="then">$24,000</dd><i style="--w:.4"></i></div></dl><p class="fine">An estimate using the 60% cost saving RoboMQ states. It does not include the price of Hire2Retire.</p></div>
+    </div>}
+
+    {page === "video-guide" && <div class="xvid"><a href="https://fast.wistia.net/embed/iframe/x977h2o2aq?autoPlay=true" data-video {...tab}><i><Icon name="play" /></i><b>Play the 10-minute demo</b></a><ol class="ex">{seen.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol></div>}
+  </div></section>
+
+  {page === "partners" && <><section class="wrap xtwo"><div><h2>What your customers can connect</h2><p>Hire2Retire works with the systems they already have, with no code.</p></div><ul class="xrows ex">{offer.map(([i, t, d]) => <li><Icon name={i} /><div><h3>{t}</h3><p>{d}</p></div></li>)}</ul></section>
+    <section class="wrap"><div class="xms"><Icon name="handshake" /><div><h2>A Microsoft partner</h2><p>Hire2Retire is available in both Microsoft stores.</p></div><div>{stores.map(([t, h]) => <a class="go" href={h} {...tab}>{t}</a>)}</div></div></section></>}
+  {page === "webinars" && <section class="wrap xtwo"><div><h2>More topics to explore</h2><p>Choose a topic to see what it covers.</p></div><ul class="xrows ex">{webinars.slice(1).map((w) => <li><a class="xrow" href={`${base}/webinars/${w.slug}`}><Icon name={w.icon} /><h3>{w.title}</h3></a></li>)}</ul></section>}
+  {page === "news" && <section class="wrap"><div class="xms"><Icon name="presentation" /><div><h2>Looking for more?</h2><p>Read product updates on the blog.</p></div><div><a class="go" href={base + "/blog"}>Read the blog</a></div></div></section>}
+  {page === "roi-calculator" && <section class="wrap"><div class="xms"><Icon name="chart-line" /><div><h2>Want an exact number?</h2><p>A specialist can work it out with you, including the price.</p></div><div><a class="btn" href={base + "/contact"}>Talk to a Specialist</a><a class="go" href={base + "/pricing"}>See pricing</a></div></div></section>}
+  {page === "video-guide" && <section class="wrap"><h2>Keep exploring</h2><ul class="x3 ex">{more.map(([i, t, d, h]) => <li><a class="xc" href={h} {...ext(h)}><span><Icon name={i} /></span><h3>{t}</h3><p>{d}</p></a></li>)}</ul></section>}
+</Site>
+<style is:global>
+  .xrow { display: flex; align-items: center; gap: 1.25rem; width: 100%; text-decoration: none; } .xrow::after { content: "→"; margin-left: auto; color: #0F6DB4; font-weight: 700; transition: transform .25s; } .xrow:hover h3 { color: #0F6DB4; } .xrow:hover::after { transform: translateX(.25rem); } .xvid iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 1.75rem; background: #0D3270; }
+  .x3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-top: 2.25rem; } .xc { display: block; height: 100%; padding: 1.75rem; border-radius: 1.5rem; background: #fff; color: #44546F; text-decoration: none; box-shadow: 0 1.5rem 3rem -1.75rem #0D327059, 0 0 0 1px #E3EBF8; } a.xc { transition: transform .35s; } a.xc:hover { transform: translateY(-.4rem); }
+  .xc span { display: grid; place-items: center; width: 80px; height: 80px; border-radius: 1.25rem; background: #EDF4FC; } .xc .icon, .xrows .icon, .xms .icon { stroke: #0F6DB4; } .xc h3 { margin: 1.25rem 0 .4rem; }
+  .xbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.1rem; padding: 1.25rem 1.75rem; border-radius: 1.5rem; background: #0D3270; } .xbar h3 { color: #fff; }
+  .xtwo { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; } .xtwo > div > p { margin-top: 1rem; } .xtwo .btn { display: inline-block; margin-top: 1.5rem; }
+  .xrows li { display: flex; align-items: center; gap: 1.25rem; padding: 1.1rem 0; border-bottom: 1px solid #D8E2F6; } .xrows li:first-child { padding-top: 0; } .xrows li:last-child { border: 0; } .xrows .icon { flex: none; }
+  .xms { display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem; align-items: center; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 1.5rem; background: #EDF4FC; } .xms p { margin-top: .4rem; } .xms > div:last-child { display: grid; gap: .9rem; justify-items: start; }
+  .xbig { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin-top: 2.25rem; padding: clamp(1.75rem, 4vw, 3.25rem); border-radius: 1.75rem; background: #0D3270; color: #DCE7FC; text-decoration: none; box-shadow: 0 2rem 3.5rem -1.75rem #0D3270b3; } .xbig h2 { color: #fff; } .xbig p { margin: .6rem 0 1rem; } .xbig .go { color: #fff; }
+  .xbig i, .xvid i { position: relative; display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%; background: #E8780A; } .xbig .icon, .xvid a .icon { stroke: #fff; fill: #fff; transform: translateX(3px); } .xbig i::after, .xvid i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid #E8780A; } .mo .xbig i::after, .mo .xvid i::after { animation: xring 2.4s infinite ease-out; } @keyframes xring { to { transform: scale(1.5); opacity: 0; } }
+  .xnews { margin-top: 2.25rem; padding: .5rem clamp(1.25rem, 3vw, 2.25rem); border-radius: 1.5rem; background: #fff; box-shadow: 0 1.5rem 3rem -1.75rem #0D327059, 0 0 0 1px #E3EBF8; } .xnews li + li { border-top: 1px solid #D8E2F6; } .xnews a { display: grid; grid-template-columns: 5rem 1fr auto; gap: 1rem; align-items: center; padding: 1.4rem 0; text-decoration: none; } .xnews b { color: #0F6DB4; } .xnews a:hover h3 { color: #0F6DB4; }
+  .xroi { display: grid; grid-template-columns: 1.2fr 1fr; margin-top: 2.25rem; border-radius: 1.75rem; overflow: hidden; background: #fff; box-shadow: 0 2rem 3.5rem -1.75rem #0D327073, 0 0 0 1px #E3EBF8; } .xroi > div { display: grid; gap: 1.75rem; align-content: center; padding: clamp(1.5rem, 3.5vw, 2.75rem); } .xroi > div + div { gap: 1rem; background: #0D3270; color: #DCE7FC; }
+  .xroi label { font-weight: 700; color: #0D3270; } .xroi label span { display: grid; grid-template-columns: 1fr 6.5rem; gap: 1.25rem; align-items: center; margin-top: .6rem; } .xroi [type=range] { width: 100%; height: 44px; accent-color: #0F6DB4; } .xroi [type=number] { width: 100%; padding: .7rem .8rem; border: 1.5px solid #7D8FAE; border-radius: .8rem; background: #fff; font-weight: 700; }
+  .xroi output { font-size: clamp(2.6rem, 4.6vw, 3.75rem); line-height: 1; font-weight: 700; letter-spacing: -.05em; color: #FF9430; overflow-wrap: anywhere; } .xroi dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; padding: .6rem 0; } .xroi dd { font-weight: 700; color: #fff; } .xroi dl i { flex: 1 0 100%; height: .7rem; border-radius: 9px; background: #fff; transform: scaleX(var(--w)); transform-origin: left; transition: transform .6s cubic-bezier(.2,.8,.2,1); } .xroi dl > div:last-child i { background: #FF9430; } .xroi .fine { font-size: .95rem; }
+  .xvid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin-top: 2.25rem; } .xvid > a { display: grid; place-content: center; justify-items: center; gap: 1.5rem; aspect-ratio: 16 / 9; border-radius: 1.75rem; background: radial-gradient(circle at 50% 35%, #0F6DB4, #0D3270 75%); color: #fff; text-decoration: none; box-shadow: 0 2rem 3.5rem -1.75rem #0D3270b3; } .xvid li { padding: 1.1rem 0; border-bottom: 1px solid #D8E2F6; } .xvid li:last-child { border: 0; }
+  @media (max-width: 62rem) { .x3, .xtwo, .xroi, .xvid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 40rem) { .xms, .xbig { grid-template-columns: minmax(0, 1fr); } .xnews a { grid-template-columns: minmax(0, 1fr) auto; } .xnews h3 { grid-row: 2; grid-column: 1 / -1; } .xroi label span { grid-template-columns: 1fr 5.5rem; } }
+</style>
+<script is:inline>
+  // plays the video inside the page
+  document.querySelectorAll("[data-video]").forEach((a) => a.addEventListener("click", (e) => { if (location.hash.startsWith("#page-")) return; e.preventDefault(); const f = document.createElement("iframe"); f.src = a.href; f.title = "Hire2Retire demo"; f.allow = "autoplay; fullscreen"; f.allowFullscreen = true; a.replaceWith(f); }));
+</script>

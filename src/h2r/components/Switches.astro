@@ -1,0 +1,5 @@
+---
+// items: [label, on, extra class]. off: switches turn off as they scroll into view
+const { items, off = false } = Astro.props;
+---
+<ul class="sws">{items.map(([t, on, c = ""]) => <li>{t}<span class:list={["sw", on && "on", c]} data-off={off ? "" : undefined}>{on ? "On" : "Off"}</span></li>)}</ul>

@@ -1,0 +1,54 @@
+---
+import Icon from "./Icon.astro";
+const items = [
+  ["calendar-x", "Poor first day at work", "New hires wait for email, logins and files."],
+  ["hand-coins", "Manual, costly process", "Every change is another request for IT."],
+  ["user-x", "No role-\u2060based privileges", "Everyone gets the same access."],
+  ["shield-alert", "Security risks", "People leave. Their accounts stay on."],
+  ["unlink", "Out-⁠of-⁠sync org chart", "Nobody is sure who reports to whom."],
+];
+---
+<section class="wrap hx">
+  <h2>What is the hidden cost of neglecting the workforce lifecycle?</h2>
+  <ul>{items.map(([icon, title, text]) => <li><span><Icon name={icon} /></span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ul>
+</section>
+<style is:global>
+  .hx h2 { max-width: 17em; margin-inline: auto; text-align: center; font-size: clamp(1.75rem, 3.1vw, 2.6rem); }
+  .hx ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-top: clamp(2.25rem, 4vw, 3.5rem); }
+  .hx li { display: flex; flex-direction: column; gap: 3.5rem; padding: 1.5rem; border: 1px solid #D8E2F6; border-radius: 1.5rem; background: #fff; transition: background .5s, border-color .5s, transform .5s, box-shadow .5s; }
+  .hx span { display: grid; place-items: center; width: 80px; height: 80px; border-radius: 1.25rem; background: #EDF4FC; transition: background .5s; }
+  .hx .icon { stroke: #0F6DB4; transition: stroke .5s; }
+  .hx h3 { font-size: 1.2rem; line-height: 1.25; transition: color .5s; }
+  .hx p { margin-top: .6rem; font-size: 1rem; line-height: 1.5; transition: color .5s; }
+  .hx li.hx-on, .hx li:hover { background: #0D3270; border-color: #0D3270; transform: translateY(-.6rem); box-shadow: 0 1.5rem 2.5rem -1rem #0D327066; }
+  .hx li.hx-on span, .hx li:hover span { background: #ffffff1f; }
+  .hx li.hx-on .icon, .hx li:hover .icon { stroke: #fff; }
+  .hx li.hx-on h3, .hx li:hover h3 { color: #fff; }
+  .hx li.hx-on p, .hx li:hover p { color: #DCE7FC; }
+  .hx ul:hover li.hx-on:not(:hover) { background: #fff; border-color: #D8E2F6; transform: none; box-shadow: none; }
+  .hx ul:hover li.hx-on:not(:hover) span { background: #EDF4FC; } .hx ul:hover li.hx-on:not(:hover) .icon { stroke: #0F6DB4; }
+  .hx ul:hover li.hx-on:not(:hover) h3 { color: #0D3270; } .hx ul:hover li.hx-on:not(:hover) p { color: #44546F; }
+  .hx-wait li { opacity: 0; } .hx-wait .icon * { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .hx-go li { animation: hx-up .7s calc(var(--n) * .13s) ease backwards; }
+  .hx-go .icon * { stroke-dasharray: 1; animation: hx-draw 1.1s calc(var(--n) * .13s + .3s) ease backwards; }
+  @keyframes hx-up { from { opacity: 0; transform: translateY(2.5rem); } }
+  @keyframes hx-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @media (max-width: 68rem) { .hx ul { grid-template-columns: repeat(6, 1fr); } .hx li { grid-column: span 2; gap: 2rem; } .hx li:nth-child(n+4) { grid-column: span 3; } }
+  @media (max-width: 42rem) { .hx h2 { text-align: left; margin: 0; } .hx ul { grid-template-columns: minmax(0, 1fr); gap: .75rem; } .hx li, .hx li:nth-child(n+4) { grid-column: auto; flex-direction: row; align-items: center; gap: 1.1rem; padding: 1rem; } .hx span { flex: none; width: 72px; height: 72px; } .hx h3 { font-size: 1.1rem; } .hx p { margin-top: .2rem; } .hx li.hx-on, .hx li:hover { transform: none; } }
+</style>
+<script is:inline>
+  document.querySelectorAll(".hx").forEach((box) => {
+    const list = box.querySelector("ul"), cards = [...list.children], rest = 3;
+    const light = (n) => cards.forEach((c, i) => c.classList.toggle("hx-on", i === n));
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return light(rest);
+    cards.forEach((c, i) => { c.style.setProperty("--n", i); c.querySelectorAll(".icon *").forEach((e) => e.setAttribute("pathLength", 1)); });
+    list.classList.add("hx-wait");
+    // cards rise, icons draw, then the highlight crosses once and rests on Security risks
+    const eye = new IntersectionObserver((e) => {
+      if (e[0].isIntersecting === false) return;
+      eye.disconnect(); list.classList.replace("hx-wait", "hx-go");
+      [0, 1, 2, 3, 4, rest].forEach((n, i) => setTimeout(() => light(n), 1500 + i * 1100));
+    }, { threshold: .2 });
+    eye.observe(list);
+  });
+</script>

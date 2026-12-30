@@ -1,0 +1,48 @@
+---
+import Site from "../../h2r/layouts/Site.astro";
+import Badges from "../../h2r/components/Badges.astro";
+import Icon from "../../h2r/components/Icon.astro";
+const facts = [["rocket", "2012", "The year our story began"], ["shield-check", "SOC 2", "Attested for security controls"], ["lock-keyhole", "HIPAA HITECH", "Attested for healthcare data"]];
+const believe = [["plug", "Integration comes first", "RoboMQ is an API and data integration company. Connecting systems is where we started."], ["users", "Identity follows people", "Hire2Retire applies that experience to hiring, role changes, leave and offboarding."], ["workflow", "No code needed", "HR and IT teams set up mappings and rules without writing software."]];
+---
+<Site title="About RoboMQ" page="about">
+  <section class="top ab-top"><div class="wrap">
+    <div class="ab-hero">
+      <div><h1>We connect applications, systems and people</h1><p class="lead">RoboMQ builds integration products for enterprises. Hire2Retire is our platform for workforce lifecycle and identity.</p></div>
+      <div class="ab-pic" aria-hidden="true">
+        <svg viewBox="0 0 540 430" fill="none"><circle cx="270" cy="215" r="210" fill="#EDF4FC" /><circle cx="270" cy="215" r="135" fill="#DCE9F9" /><g stroke="#A9C3E6" stroke-width="3"><path d="M92 92 270 215" /><path d="M448 92 270 215" /><path d="M270 372V215" /></g><g class="ab-flow" stroke="#E8780A" stroke-width="7" stroke-linecap="round"><path pathLength="100" d="M92 92 270 215" /><path pathLength="100" d="M448 92 270 215" /><path pathLength="100" d="M270 372V215" /></g></svg>
+        <p class="ab-hub"><img src="/h2r/logo.png" alt="" width="534" height="134" /></p>
+        <p style="left:17%;top:21%"><Icon name="layers" />Applications</p><p style="left:83%;top:21%"><Icon name="server" />Systems</p><p style="left:50%;top:85%"><Icon name="users" />People</p>
+      </div>
+    </div>
+    <ul class="ab-facts">{facts.map(([i, t, d]) => <li><span><Icon name={i} /></span><div><strong>{t}</strong><p>{d}</p></div></li>)}</ul>
+  </div></section>
+  <section class="ab-band"><div class="wrap"><h2>What drives us</h2><ul class="believe ab-cards">{believe.map(([i, t, d]) => <li><Icon name={i} /><h3>{t}</h3><p>{d}</p></li>)}</ul></div></section>
+  <section class="wrap said ab-said"><h2>Recognized by the people who use it</h2><Badges /></section>
+</Site>
+<style is:global>
+  .ab-top h1 { font-size: clamp(2.1rem, 3.7vw, 3.2rem); line-height: 1.1; } .ab-top .lead { margin-top: 1.4rem; max-width: 27em; }
+  .ab-band h2, .ab-said h2 { font-size: clamp(1.7rem, 2.8vw, 2.4rem); }
+  .ab-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem clamp(2rem, 5vw, 5rem); align-items: center; }
+  .ab-pic { position: relative; aspect-ratio: 540 / 430; } .ab-pic > svg { display: block; width: 100%; height: 100%; }
+  .ab-pic p { position: absolute; translate: -50% -50%; display: grid; justify-items: center; gap: .4rem; width: 8.75rem; padding: 1rem .5rem .85rem; border-radius: 1.4rem; background: #fff; color: #0D3270; font-weight: 700; font-size: 1rem; box-shadow: 0 1.25rem 2.5rem -.9rem #0D327059; }
+  .ab-pic .ab-hub { left: 50%; top: 50%; width: 11.5rem; padding: 1.35rem 1.25rem; } .ab-pic img { display: block; width: 100%; height: auto; }
+  .ab-top .icon, .ab-cards .icon { stroke: #0F6DB4; }
+  .ab-flow path { stroke-dasharray: 5 200; stroke-dashoffset: 6; }
+  .ab-facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.5rem; margin-top: clamp(2rem, 3.5vw, 3rem); padding: 1.75rem clamp(1.5rem, 3vw, 2.5rem); border-radius: 2rem; background: #fff; box-shadow: 0 2rem 4rem -1.75rem #0D327059, 0 0 0 1px #E3EBF8; }
+  .ab-facts li { display: flex; align-items: center; gap: 1.1rem; } .ab-facts span { flex: none; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 1.25rem; background: #EDF4FC; }
+  .ab-facts strong { display: block; font-size: 1.4rem; line-height: 1.25; letter-spacing: -.03em; color: #0D3270; } .ab-facts p { font-size: 1rem; }
+  .ab-band { margin-top: clamp(3.5rem, 6vw, 5.5rem); padding-block: clamp(3.5rem, 6vw, 5.5rem); background: #EDF4FC; }
+  .believe.ab-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.25rem; }
+  .believe.ab-cards li { display: block; padding: 2rem; border: 0; border-radius: 1.75rem; background: #fff; box-shadow: 0 1.5rem 3rem -1.75rem #0D327059; } .ab-cards li:hover { box-shadow: 0 2rem 3rem -1.25rem #0D327073; }
+  .believe.ab-cards h3 { margin-top: 1.75rem; font-size: 1.35rem; } .believe.ab-cards p { margin-top: .6rem; font-size: 1.05rem; }
+  .mo .ab-flow path { animation: ab-flow 2.2s ease-in-out 5; } .mo .ab-flow path:nth-child(2) { animation-delay: .5s; } .mo .ab-flow path:nth-child(3) { animation-delay: 1s; }
+  .mo .ab-pic p { animation: ab-pop .7s .5s cubic-bezier(.2,.8,.2,1) backwards; } .mo .ab-pic .ab-hub { animation-delay: .2s; } .mo .ab-pic p:nth-of-type(3) { animation-delay: .65s; } .mo .ab-pic p:nth-of-type(4) { animation-delay: .8s; }
+  .mo .ab-facts { animation: rise .9s .4s both; }
+  @keyframes ab-flow { from { stroke-dashoffset: 6; } to { stroke-dashoffset: -100; } }
+  @keyframes ab-pop { from { opacity: 0; scale: .7; } }
+  @media (max-width: 62rem) { .ab-facts, .believe.ab-cards { grid-template-columns: minmax(0, 1fr); justify-content: stretch; } }
+  @media (max-width: 52rem) { .ab-hero { grid-template-columns: minmax(0, 1fr); } .ab-pic { width: 100%; max-width: 31rem; margin-inline: auto; } }
+  @media (max-width: 23rem) { .ab-pic p:nth-of-type(2), .ab-pic p:nth-of-type(3) { margin-top: -1rem; } }
+  @media (max-width: 30rem) { .ab-pic p { width: 6.6rem; font-size: .9rem; padding: .7rem .3rem .6rem; } .ab-pic .ab-hub { width: 8.5rem; padding: 1rem .9rem; } }
+</style>

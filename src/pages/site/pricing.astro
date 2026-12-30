@@ -1,0 +1,22 @@
+---
+import Site from "../../h2r/layouts/Site.astro";
+import Icon from "../../h2r/components/Icon.astro";
+const inc = [["headset", "24×7 support", "With proactive monitoring."], ["handshake", "Customer success manager", "Dedicated to your account."], ["rocket", "QuickStart Pro", "White glove implementation service."], ["infinity", "Future features", "Access as they arrive."], ["presentation", "Quarterly business reviews", "Regular time to look at progress."], ["map", "Customer-driven roadmap", "Your feedback shapes it."]];
+const faq = [
+  ["Will I pay exactly $5.00 per employee?", "Actual prices vary with volume and term discounts. Talk to us for a quote."],
+  ["Which identity platforms are supported?", "Active Directory, Entra ID and Google Workspace, including a hybrid of Active Directory and Entra ID."],
+  ["Do we need to open firewall ports?", "No. A secure on-premises agent connects to Active Directory without opening ports or setting up a VPN."],
+  ["What if our HR system isn’t listed?", "Talk to us. We can check it with you."],
+];
+---
+<Site title="Hire2Retire pricing" page="pricing">
+  <section class="top"><div class="wrap">
+    <div class="split"><h1><span>Simple,</span> <span>value-based pricing</span></h1><p class="lead">One price for each active employee.</p></div>
+    <div class="cash" style="margin-top:clamp(2.5rem,5vw,4rem)">
+      <div class="pale"><h3>Hire2Retire</h3><strong>$5.00</strong><p>per active employee per month</p></div>
+      <div class="calc"><label for="people">How many active employees?</label><input id="people" type="number" min="1" value="500" inputmode="numeric" /><input id="slide" type="range" min="50" max="5000" step="50" value="500" aria-label="Active employees" /><output id="total" for="people slide">$2,500</output><p>per month at list price</p><p class="fine">Before volume and term discounts and any set-up fee.</p></div>
+    </div>
+  </div></section>
+  <section class="wrap"><h2>Included in the subscription</h2><ul class="inc">{inc.map(([i, t, d]) => <li><Icon name={i} /><h3>{t}</h3><p>{d}</p></li>)}</ul></section>
+  <section class="wrap two"><div><h2>Good to know</h2></div><div class="faq">{faq.map(([q, a], n) => <details open={n === 0}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+</Site>

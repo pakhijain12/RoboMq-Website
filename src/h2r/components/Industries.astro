@@ -1,0 +1,60 @@
+---
+import Icon from "./Icon.astro";
+import { base } from "../data/site";
+import { hires } from "../data/industries";
+const { items } = Astro.props;
+const list = items.map(([icon, name, slug], n) => ({ icon, name, link: `${base}/industries/${slug}`, role: hires[n] }));
+const start = list.findIndex((x) => x.name === "Healthcare"), one = list[start];
+---
+<div class="wh" data-start={start}>
+  <div class="wh-arc">{list.map((x) => <button type="button" aria-label={x.name} data-link={x.link} data-role={x.role}><span><Icon name={x.icon} /></span><small aria-hidden="true">{x.name}</small></button>)}</div>
+  <div class="wh-text">
+    <div class="wh-say"><h2>{one.name}</h2><p>A new <b>{one.role}</b> is added in HR. Their accounts and access are ready for day one.</p></div>
+    <div class="wh-row"><button type="button" class="wh-go" data-by="-1" aria-label="Previous industry"><Icon name="arrow-right" /></button><a href={one.link}>See this industry</a><button type="button" class="wh-go" data-by="1" aria-label="Next industry"><Icon name="arrow-right" /></button></div>
+    <label class="wh-all">Or choose from the list <select>{list.map((x, i) => <option selected={i === start}>{x.name}</option>)}</select></label>
+  </div>
+</div>
+<style is:global>
+  main .top:has(.wh)::before { opacity: .45; } main .top:has(.wh) { overflow: hidden; } main .top:has(.wh) .split { text-align: center; } main .top:has(.wh) .split > p { margin-inline: auto; }
+  .wh { --r: 48rem; --step: 13deg; position: relative; margin-top: 1.75rem; text-align: center; touch-action: pan-y; }
+  .wh-arc { position: absolute; inset: 0; } .wh-arc::before { content: ""; position: absolute; left: 50%; top: 4rem; width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin-left: calc(var(--r) * -1); border: 2px solid #C9DBF1; border-radius: 50%; background: linear-gradient(#EDF4FC, #fff 26rem); -webkit-mask: linear-gradient(#000 12rem, transparent 25rem); mask: linear-gradient(#000 12rem, transparent 25rem); }
+  .wh-arc button { position: absolute; left: 50%; top: calc(4rem + var(--r)); width: 0; height: 0; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; transform: rotate(calc(var(--d) * var(--step))) translateY(calc(var(--r) * -1)) rotate(calc(var(--d) * var(--step) * -1)); transition: transform .8s cubic-bezier(.3,.8,.25,1), opacity .5s, visibility .5s; }
+  .wh-arc span { position: absolute; left: -38px; top: -38px; display: grid; place-items: center; width: 76px; height: 76px; border: 2px solid #C9DBF1; border-radius: 50%; background: #fff; transition: transform .6s cubic-bezier(.3,1.4,.5,1), background .4s, border-color .4s, box-shadow .4s; } main .wh-arc .icon { width: 38px; height: 38px; stroke: #0F6DB4; transition: stroke .4s; }
+  .wh-arc small { position: absolute; left: -70px; top: 46px; width: 140px; color: #44546F; font-size: .9375rem; line-height: 1.25; font-weight: 600; text-wrap: balance; transition: opacity .3s; }
+  .wh-arc button:hover span, .wh-arc button:focus-visible span { border-color: #0F6DB4; } .wh-arc .wh-on span { transform: scale(1.55); background: #0F6DB4; border-color: #0F6DB4; box-shadow: 0 0 0 7px #fff, 0 1rem 1.75rem -.25rem #0F6DB473; } main .wh-arc .wh-on .icon { stroke: #fff; } .wh-arc .wh-on small { opacity: 0; }
+  .wh-text { position: relative; width: min(27rem, 100%); margin: 0 auto; padding-top: 11rem; pointer-events: none; } .wh-text a, .wh-text button, .wh-text label { pointer-events: auto; }
+  .wh-say { min-height: 8.5rem; } .wh-say h2 { margin-inline: -3rem; white-space: nowrap; } .wh-say p { margin-top: .6rem; color: #44546F; font-size: 1.125rem; line-height: 1.5; } .wh-say b { color: #0F6DB4; font-weight: 700; }
+  .wh-row { display: flex; align-items: center; justify-content: center; gap: .9rem; margin-top: 1rem; } .wh-row a { padding: .95rem 1.75rem; border-radius: 1rem; background: #0D3270; color: #fff; font-weight: 700; text-decoration: none; transition: background .25s; } .wh-row a:hover { background: #0F6DB4; }
+  .wh-go { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 2px solid #C9DBF1; border-radius: 50%; background: #fff; cursor: pointer; transition: border-color .25s; } .wh-go:hover { border-color: #0F6DB4; } main .wh-go .icon { width: 24px; height: 24px; stroke: #0D3270; stroke-width: 2; } .wh-go[data-by="-1"] .icon { transform: scaleX(-1); }
+  .wh-all { display: block; margin-top: 1.4rem; color: #44546F; font-size: 1rem; } .wh-all select { max-width: 100%; padding: .4rem .2rem; border: 0; border-bottom: 2px solid #0F6DB4; border-radius: 0; background: none; color: #0F6DB4; font: inherit; font-weight: 700; cursor: pointer; }
+  .mo .wh-new > * { animation: wh-in .5s backwards; } .mo .wh-new p { animation-delay: .12s; } @keyframes wh-in { from { opacity: 0; transform: translateY(.75rem); } }
+  @media (max-width: 48rem) { .wh { --r: 23rem; --step: 19deg; } .wh-arc span { left: -32px; top: -32px; width: 64px; height: 64px; } main .wh-arc .icon { width: 32px; height: 32px; } .wh-arc small { left: -50px; top: 38px; width: 100px; font-size: .8125rem; } .wh-say h2 { font-size: min(1.65rem, 6.6vw) !important; } .wh-say p { font-size: 1.0625rem; } }
+  @media (max-width: 23rem) { .wh { --step: 16.5deg; } }
+  @media (prefers-reduced-motion: reduce) { .wh * { transition: none !important; } }
+</style>
+<script is:inline>
+  document.querySelectorAll(".wh").forEach((box) => {
+    const $ = (s) => box.querySelector(s), icons = [...box.querySelectorAll(".wh-arc button")], say = $(".wh-say"), pick = $("select"), n = icons.length;
+    let now = +box.dataset.start, timer, seen = false, used = false, hover = false, x0 = null;
+    const show = (to) => {
+      now = (to + n) % n; const reach = innerWidth < 830 ? 1 : innerWidth < 1130 ? 2 : 3;
+      icons.forEach((b, i) => {
+        const d = ((i - now + n + n / 2) % n) - n / 2, far = Math.abs(d) > reach;
+        b.style.setProperty("--d", d); b.style.opacity = far ? 0 : 1; b.style.visibility = far ? "hidden" : "visible"; b.classList.toggle("wh-on", !d);
+      });
+      const b = icons[now]; $("h2").textContent = b.getAttribute("aria-label"); $("p b").textContent = b.dataset.role; $(".wh-row a").href = b.dataset.link; pick.selectedIndex = now;
+      say.classList.remove("wh-new"); void say.offsetWidth; say.classList.add("wh-new");
+    };
+    // turns by itself until someone uses it
+    const use = (to) => { used = true; clearInterval(timer); say.setAttribute("aria-live", "polite"); show(to); };
+    icons.forEach((b, i) => b.addEventListener("click", () => use(i)));
+    box.querySelectorAll(".wh-go").forEach((b) => b.addEventListener("click", () => use(now + +b.dataset.by)));
+    pick.addEventListener("change", () => use(pick.selectedIndex));
+    box.addEventListener("pointerenter", () => (hover = true)); box.addEventListener("pointerleave", () => (hover = false));
+    box.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+    box.addEventListener("touchend", (e) => { const m = e.changedTouches[0].clientX - x0; if (Math.abs(m) > 45) use(now + (m < 0 ? 1 : -1)); });
+    addEventListener("resize", () => show(now)); show(now);
+    new IntersectionObserver((e) => (seen = e[0].isIntersecting)).observe(box);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => { if (seen && !hover && !used && !box.contains(document.activeElement)) show(now + 1); }, 3200);
+  });
+</script>

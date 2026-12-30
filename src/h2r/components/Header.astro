@@ -1,0 +1,16 @@
+---
+import Icon from "./Icon.astro";
+import { base, menu, url, out, login, copilot } from "../data/site";
+const { page } = Astro.props;
+const here = (p, kids) => p === page || kids?.some(([k]) => k && k === page);
+---
+<header class="wrap">
+  <a href={base || "/"} class="logo"><img src="/h2r/logo.png" alt="RoboMQ home" width="534" height="134" /></a>
+  <nav aria-label="Main"><ul class="bar">{menu.map(([p, t, kids]) => <li>{kids
+    ? <><button type="button" aria-expanded="false" class:list={{ here: here(p, kids) }}>{t}<Icon name="chevron-down" /></button><ul>{kids.map(([k, n]) => <li><a href={url(k)} {...out(k)}>{n}</a></li>)}</ul></>
+    : <a href={url(p)} aria-current={p === page ? "page" : undefined}>{t}</a>}</li>)}</ul></nav>
+  <a class="btn quiet" href={copilot} {...out(copilot)}>Copilot</a><a class="btn" href={login} {...out(login)}>Login</a>
+  <details class="menu"><summary aria-label="Menu"><Icon name="menu" /></summary><nav aria-label="Menu">{menu.map(([p, t, kids]) => kids
+    ? <div><b>{t}</b>{kids.map(([k, n]) => <a href={url(k)} {...out(k)}>{n}</a>)}</div>
+    : <a href={url(p)}>{t}</a>)}<a class="only" href={copilot} {...out(copilot)}>Copilot</a></nav></details>
+</header>

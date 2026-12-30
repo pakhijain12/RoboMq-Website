@@ -1,0 +1,65 @@
+---
+import More from "../../h2r/components/More.astro";
+import Costs from "../../h2r/components/Costs.astro";
+import Site from "../../h2r/layouts/Site.astro";
+import Icon from "../../h2r/components/Icon.astro";
+import { base } from "../../h2r/data/site";
+import systems from "../../h2r/data/systems.json";
+import Scene from "../../h2r/components/Scene.astro";
+import Numbers from "../../h2r/components/Numbers.astro";
+import Reviews from "../../h2r/components/Reviews.astro";
+const rows = [systems.slice(0, 10), systems.slice(10)];
+const features = [["user-cog", "Lifecycle management"], ["id-card", "Identity profile management"], ["layers", "Access and resource provisioning"], ["file-clock", "Event logging"], ["chart-line", "Analysis and reporting"], ["lock-keyhole", "Role-based access control"], ["plug", "Data integration and connectors"]];
+const groups = [
+  ["Accounts", [["user-plus", "Create account"], ["badge-check", "Assign licenses"], ["network", "Update OUs"], ["inbox", "Shared mailboxes"], ["cloud", "OneDrive access"]]],
+  ["Access", [["lock-keyhole", "Role-based access control"], ["users", "Manage group memberships"], ["key-round", "Access provisioning"], ["bell", "Notifications and approvals"], ["clipboard-check", "Compliance and audit trail"]]],
+  ["Operations", [["workflow", "Workflows"], ["ticket", "ITSM integration"], ["laptop", "IT pre-boarding"], ["chart-column", "Analytics"]]],
+];
+const included = ["24×7 support and proactive monitoring", "Dedicated customer success manager", "Customer-driven roadmap", "Access to future features", "Quarterly business reviews", "QuickStart Pro white glove implementation"];
+---
+<Site title="Hire2Retire by RoboMQ" page="">
+  <section class="top"><div class="wrap">
+    <div class="open"><h1><span>When HR makes a change,</span> <span>IT access follows</span></h1><p class="lead">Hire2Retire connects your HR system to Active Directory, Entra ID or Google Workspace, from pre-boarding to offboarding.</p><a class="btn" href={`${base}/contact`}>Talk to a Specialist</a></div>
+    <Scene />
+  </div></section>
+
+  <div class="rows"><h2>Works with the HR system you already use</h2>{rows.map((r) => <ul>{r.map((s) => <li class="tile"><img src={s.src} alt={s.name} width={s.w} height={s.h} style={`--w:${s.size}px`} /></li>)}</ul>)}</div>
+
+  <Costs />
+
+  <More part="life" />
+
+  <section class="wrap plat">
+    <div class="pale"><h2>Powerful, lightweight IGA platform with HR, ITSM and data integration</h2><a class="go" href={`${base}/how-it-works`}>See how it works</a></div>
+    {features.map(([i, t]) => <article><Icon name={i} /><h3>{t}</h3></article>)}
+  </section>
+
+  <Numbers />
+  <div class="wrap gains">
+    <div><h3>A better first day</h3><p>New hires get the accounts and access they need.</p></div><div><h3>Profiles that stay in sync</h3><p>Employee changes flow from HR to IT.</p></div><div><h3>Lower security risk</h3><p>Role-based access helps avoid security and compliance risks.</p></div>
+  </div>
+
+  <More part="day" />
+
+  <section class="wrap">
+    <div class="split"><h2>What is Hire2Retire?</h2><p>RoboMQ’s product that integrates HR systems with AD, Entra ID or Google Workspace to sync the workforce lifecycle of pre-boarding, onboarding and offboarding, and the role changes in between.</p></div>
+    <div class="groups">{groups.map(([t, l]) => <div><h3>{t}</h3><ul>{l.map(([i, x]) => <li><Icon name={i} />{x}</li>)}</ul></div>)}</div>
+  </section>
+
+  <section class="wrap">
+    <div class="between"><h2>Customers who made the change</h2><a class="go" href={`${base}/customers`}>Read the customer stories</a></div>
+    <div class="story pale"><img src="/h2r/topgolf.jpg" alt="Topgolf venue lit up at dusk" width="547" height="365" /><div><h3>Topgolf saves</h3><strong>$700K+</strong><p>By automating workforce lifecycle and identity provisioning with Hire2Retire.</p></div></div>
+    <div class="pair">
+      <figure><img src="/h2r/suntex.webp" alt="Boats docked at a marina at sunset" width="756" height="405" /><figcaption><h3>Suntex Marinas moves forward</h3><p>Streamlining employee lifecycle management through <span class="nb">HR-to-IT</span> automation.</p></figcaption></figure>
+      <figure><img src="/h2r/ngk.webp" alt="Sports car with light trails at night" width="768" height="512" /><figcaption><h3>NGK streamlines workforce lifecycle</h3><p>Automating employee lifecycle and <span class="nb">HR-to-IT</span> workflows.</p></figcaption></figure>
+    </div>
+  </section>
+  <Reviews />
+
+  <More part="trust" />
+
+  <section class="wrap cash">
+    <div class="pale"><h2>Simple, <span class="nb">value-based</span> pricing</h2><strong>$5.00</strong><p>per active employee per month</p><p class="fine">Actual prices vary with volume and term discounts.</p></div>
+    <div><h3>Included in the subscription</h3><ul>{included.map((t) => <li>{t}</li>)}</ul><a class="go" href={`${base}/pricing`}>Estimate your price</a></div>
+  </section>
+</Site>

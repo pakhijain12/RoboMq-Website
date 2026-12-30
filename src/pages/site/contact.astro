@@ -1,0 +1,17 @@
+---
+import { email } from "../../h2r/data/site";
+import Site from "../../h2r/layouts/Site.astro";
+import systems from "../../h2r/data/systems.json";
+---
+<Site title="Talk to a Hire2Retire specialist" page="contact">
+  <section class="top"><div class="wrap split reach">
+    <div><h1>Talk to a specialist</h1><p class="lead">See how Hire2Retire would work with your HR and identity systems.</p></div>
+    <form class="form" id="ask" data-to={email}>
+      <label>HR system<select id="hr"><option value="">Choose one</option>{systems.map((s) => <option>{s.name}</option>)}<option>Another system</option></select></label>
+      <label>Identity platform<select id="idp"><option value="">Choose one</option><option>Active Directory</option><option>Entra ID</option><option>Hybrid AD and Entra ID</option><option>Google Workspace</option></select></label>
+      <label>Number of employees<input id="size" type="number" min="1" inputmode="numeric" /></label>
+      <button class="btn">Write my email</button>
+      <p>This opens an email for you to send. You can also write to {email}.</p>
+    </form>
+  </div></section>
+</Site>

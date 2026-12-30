@@ -1,0 +1,5 @@
+---
+import icons from "../data/icons.json";
+const { name } = Astro.props;
+---
+<svg class="icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[name]} />

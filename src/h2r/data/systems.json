@@ -1,0 +1,142 @@
+[
+ {
+  "name": "UKG",
+  "src": "/h2r/ukg.png",
+  "w": 339,
+  "h": 109,
+  "size": 127
+ },
+ {
+  "name": "Oracle Human Capital Management",
+  "src": "/h2r/oracle-human-capital-management.png",
+  "w": 331,
+  "h": 160,
+  "size": 104
+ },
+ {
+  "name": "Workday",
+  "src": "/h2r/workday.png",
+  "w": 383,
+  "h": 91,
+  "size": 148
+ },
+ {
+  "name": "ADP",
+  "src": "/h2r/adp.png",
+  "w": 254,
+  "h": 118,
+  "size": 106
+ },
+ {
+  "name": "Ceridian",
+  "src": "/h2r/ceridian.png",
+  "w": 317,
+  "h": 44,
+  "size": 150
+ },
+ {
+  "name": "Paycor",
+  "src": "/h2r/paycor.png",
+  "w": 253,
+  "h": 86,
+  "size": 124
+ },
+ {
+  "name": "BambooHR",
+  "src": "/h2r/bamboohr.png",
+  "w": 404,
+  "h": 60,
+  "size": 150
+ },
+ {
+  "name": "Infor",
+  "src": "/h2r/infor.png",
+  "w": 139,
+  "h": 139,
+  "size": 72
+ },
+ {
+  "name": "PayMaster",
+  "src": "/h2r/paymaster.png",
+  "w": 447,
+  "h": 87,
+  "size": 150
+ },
+ {
+  "name": "Deltek",
+  "src": "/h2r/deltek.png",
+  "w": 350,
+  "h": 92,
+  "size": 141
+ },
+ {
+  "name": "iCIMS",
+  "src": "/h2r/icims.png",
+  "w": 227,
+  "h": 72,
+  "size": 128
+ },
+ {
+  "name": "Zoho People",
+  "src": "/h2r/zoho-people.png",
+  "w": 403,
+  "h": 138,
+  "size": 123
+ },
+ {
+  "name": "Paylocity",
+  "src": "/h2r/paylocity.png",
+  "w": 402,
+  "h": 95,
+  "size": 148
+ },
+ {
+  "name": "Greenhouse",
+  "src": "/h2r/greenhouse.png",
+  "w": 100,
+  "h": 209,
+  "size": 50
+ },
+ {
+  "name": "Personio",
+  "src": "/h2r/personio.png",
+  "w": 263,
+  "h": 81,
+  "size": 130
+ },
+ {
+  "name": "SAP SuccessFactors",
+  "src": "/h2r/sap-successfactors.png",
+  "w": 460,
+  "h": 53,
+  "size": 150
+ },
+ {
+  "name": "Rippling",
+  "src": "/h2r/rippling.png",
+  "w": 439,
+  "h": 64,
+  "size": 150
+ },
+ {
+  "name": "HiBob",
+  "src": "/h2r/hibob.png",
+  "w": 410,
+  "h": 165,
+  "size": 114
+ },
+ {
+  "name": "Paycom",
+  "src": "/h2r/paycom.png",
+  "w": 253,
+  "h": 73,
+  "size": 134
+ },
+ {
+  "name": "Paychex",
+  "src": "/h2r/paychex.png",
+  "w": 350,
+  "h": 57,
+  "size": 150
+ }
+]

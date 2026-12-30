@@ -1,0 +1,28 @@
+---
+import Site from "../../h2r/layouts/Site.astro";
+import Icon from "../../h2r/components/Icon.astro";
+import systems from "../../h2r/data/systems.json";
+import Switches from "../../h2r/components/Switches.astro";
+const stages = [
+  ["pale", "Pre-boarding", "IT set-up starts before the first day.", [["Account", 1], ["Email", 1], ["Team access", 0]]],
+  ["pale", "Onboarding", "Accounts, licenses and group memberships are created from HR data.", [["Account", 1], ["Licenses", 1], ["Team access", 1]]],
+  ["pale", "Role change", "Access is updated for the new role, and access that no longer applies is removed.", [["Old team access", 0], ["New team access", 1], ["Account", 1]]],
+  ["pale", "Long-term leave", "Leave recorded in HR is handled as part of the same lifecycle.", null],
+  ["pale", "Offboarding", "When HR records an exit, accounts are deactivated and access is removed from connected systems.", [["Account", 0], ["Email", 0], ["Team access", 0]]],
+];
+const steps = [["Connect your HR system", "It stays the source of truth for employee data."], ["Connect your identity platform", "Active Directory, Entra ID or Google Workspace."], ["Map the fields", "Match HR profile fields to identity attributes."], ["Set the access rules", "Decide which groups each profile belongs to."]];
+const env = [["server", "On‑site Active Directory"], ["cloud", "Cloud-only Entra ID"], ["git-merge", "Hybrid AD and Entra ID"], ["users", "Google Workspace"]];
+const leave = ["Accounts", "Security groups and distribution lists", "MFA and active sessions", "Personal mailbox, converted to shared", "OneDrive files, moved to the manager", "Physical access, through a ticket"].map((t) => [t, 0]);
+---
+<Site title="How Hire2Retire works" page="how-it-works">
+  <section class="top"><div class="wrap split"><h1><span>One change in HR,</span> <span>the right access in IT</span></h1><p class="lead">Hire2Retire is a no-code platform that keeps your identity system in step with your HR system.</p></div></section>
+  <section class="wrap" style="margin-top:clamp(3rem,6vw,5rem)">
+    <ul class="stack">{stages.map(([c, t, d, s]) => <li class={c}><div><h3>{t}</h3><p class="p">{d}</p></div><div class="mini">{s ? <Switches items={s} /> : <ul class="sws"><li>Status in HR<span>On leave</span></li><li>Handled by<span>Hire2Retire</span></li></ul>}</div></li>)}</ul>
+  </section>
+  <section class="wrap"><h2>Set up in four steps</h2><ol class="track">{steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol></section>
+  <section class="wrap">
+    <h2>Your firewall stays closed</h2>
+    <div class="net"><div><small>Works with the environment you run</small><ul class="boxes">{env.map(([i, t]) => <li><Icon name={i} />{t}</li>)}</ul></div><div class="wall" aria-hidden="true"></div><div class="pale"><small>Hire2Retire</small><h3>No open ports. No VPN.</h3><p>A secure on-premises agent reaches the Active Directory behind your firewall.</p></div></div>
+  </section>
+  <section class="wrap two"><div><h2>Switch everything off when someone leaves</h2><p>What a complete IT offboarding should cover.</p></div><div class="leave"><Switches items={leave} off /></div></section>
+</Site>
