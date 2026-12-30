@@ -11,7 +11,7 @@ const stages = [
   ["pale", "Offboarding", "When HR records an exit, accounts are deactivated and access is removed from connected systems.", [["Account", 0], ["Email", 0], ["Team access", 0]]],
 ];
 const steps = [["Connect your HR system", "It stays the source of truth for employee data."], ["Connect your identity platform", "Active Directory, Entra ID or Google Workspace."], ["Map the fields", "Match HR profile fields to identity attributes."], ["Set the access rules", "Decide which groups each profile belongs to."]];
-const env = [["server", "On‑site Active Directory"], ["cloud", "Cloud-only Entra ID"], ["git-merge", "Hybrid AD and Entra ID"], ["users", "Google Workspace"]];
+const env = [["server", "On‑site Active Directory"], ["cloud", "Cloud-only Entra ID"], ["git-merge", "Hybrid AD and Entra ID"], ["google-logo", "Google Workspace"]];
 const leave = ["Accounts", "Security groups and distribution lists", "MFA and active sessions", "Personal mailbox, converted to shared", "OneDrive files, moved to the manager", "Physical access, through a ticket"].map((t) => [t, 0]);
 ---
 <Site title="How Hire2Retire works" page="how-it-works">

@@ -2,8 +2,8 @@
 import Site from "../../h2r/layouts/Site.astro";
 import Badges from "../../h2r/components/Badges.astro";
 import Icon from "../../h2r/components/Icon.astro";
-const facts = [["rocket", "2012", "The year our story began"], ["shield-check", "SOC 2", "Attested for security controls"], ["lock-keyhole", "HIPAA HITECH", "Attested for healthcare data"]];
-const believe = [["plug", "Integration comes first", "RoboMQ is an API and data integration company. Connecting systems is where we started."], ["users", "Identity follows people", "Hire2Retire applies that experience to hiring, role changes, leave and offboarding."], ["workflow", "No code needed", "HR and IT teams set up mappings and rules without writing software."]];
+const facts = [["rocket", "2012", "The year our story began"], ["shield-check", "SOC 2", "Attested for security controls"], ["first-aid-kit", "HIPAA HITECH", "Attested for healthcare data"]];
+const believe = [["plug", "Integration comes first", "RoboMQ is an API and data integration company. Connecting systems is where we started."], ["fingerprint", "Identity follows people", "Hire2Retire applies that experience to hiring, role changes, leave and offboarding."], ["cursor-click", "No code needed", "HR and IT teams set up mappings and rules without writing software."]];
 ---
 <Site title="About RoboMQ" page="about">
   <section class="top ab-top"><div class="wrap">
@@ -12,7 +12,7 @@ const believe = [["plug", "Integration comes first", "RoboMQ is an API and data 
       <div class="ab-pic" aria-hidden="true">
         <svg viewBox="0 0 540 430" fill="none"><circle cx="270" cy="215" r="210" fill="#EDF4FC" /><circle cx="270" cy="215" r="135" fill="#DCE9F9" /><g stroke="#A9C3E6" stroke-width="3"><path d="M92 92 270 215" /><path d="M448 92 270 215" /><path d="M270 372V215" /></g><g class="ab-flow" stroke="#E8780A" stroke-width="7" stroke-linecap="round"><path pathLength="100" d="M92 92 270 215" /><path pathLength="100" d="M448 92 270 215" /><path pathLength="100" d="M270 372V215" /></g></svg>
         <p class="ab-hub"><img src="/h2r/logo.png" alt="" width="534" height="134" /></p>
-        <p style="left:17%;top:21%"><Icon name="layers" />Applications</p><p style="left:83%;top:21%"><Icon name="server" />Systems</p><p style="left:50%;top:85%"><Icon name="users" />People</p>
+        <p style="left:17%;top:21%"><Icon name="squares-four" />Applications</p><p style="left:83%;top:21%"><Icon name="server" />Systems</p><p style="left:50%;top:85%"><Icon name="users" />People</p>
       </div>
     </div>
     <ul class="ab-facts">{facts.map(([i, t, d]) => <li><span><Icon name={i} /></span><div><strong>{t}</strong><p>{d}</p></div></li>)}</ul>

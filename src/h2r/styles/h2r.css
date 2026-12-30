@@ -322,3 +322,5 @@ main .wh small { font-size: .95rem; } main .wh-say p { font-size: 1.0625rem; } h
 
 /* regular points */ body main .plat h3, body main .dnext h3, body main .gnext h3, body main .xrow h3, body main .xnews h3, body main .card > h3:only-child { font-weight: 400 !important; }
 body main .groups li, body main .cash li, body main .boxes li, body main .lf ul li, body main .lines a, body main .sws li { font-weight: 400; } body main .sws li span { font-weight: 600; }
+
+/* phosphor icons */ .icon { stroke-width: 16 !important; } .seg .hold .icon, .find .icon, .menu .icon, .bar .icon, .dbox .icon, .gd aside .icon, .wh-go .icon { stroke-width: 22 !important; }
