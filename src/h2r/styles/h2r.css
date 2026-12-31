@@ -325,4 +325,4 @@ body main .groups li, body main .cash li, body main .boxes li, body main .lf ul 
 
 /* phosphor icons */ .icon { stroke-width: 16 !important; } .seg .hold .icon, .find .icon, .menu .icon, .bar .icon, .dbox .icon, .gd aside .icon, .wh-go .icon { stroke-width: 22 !important; }
 
-/* regular box titles */ body main .hx ul h3, body main .gains h3, body main .stack h3, body main .track h3, body main .inc h3, body main .believe h3, body main .ab-facts strong, body main .x3 h3, body main .xrows h3, body main .xvid ol h3, body main .dsteps h3, body main .gd ol h3, body main .card.side h2, body main .sf dt, body main .faq summary { font-weight: 400 !important; }
+/* regular box titles */ body main .hx ul h3 { font-weight: 400 !important; }
