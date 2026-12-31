@@ -9,8 +9,11 @@ import systems from "../../h2r/data/systems.json";
     <div class="split"><h1>Keep the HR system your team already uses</h1><p class="lead">Hire2Retire connects it to Active Directory, Entra ID or Google Workspace.</p></div>
     <label class="find"><Icon name="search" /><input id="find" type="search" placeholder="Find your HR system" aria-label="Find your HR system" autocomplete="off" /></label>
     <p class="found" aria-live="polite"></p>
-    <ul class="grid">{systems.map((s) => <li class="tile" data-name={s.name}><img src={s.src} alt={s.name} width={s.w} height={s.h} style={`--w:${s.size}px`} /></li>)}</ul>
+    <ul class="grid">{systems.map((s) => <li class="tile" data-name={s.name}><img src={s.src} alt={s.name} width={s.w} height={s.h} style={`--w:${s.size}px`} /></li>)}{["isolved", "Oracle PeopleSoft", "Lever"].map((n) => <li class="tile tile-name" data-name={n}>{n}</li>)}</ul>
     <a class="go" style="margin-top:1.5rem" href={`${base}/contact`}>Don’t see yours? Talk to us</a>
   </div></section>
   <section class="wrap desk pale"><h2>Connected to your service desk too</h2><p>Hire2Retire works with ServiceNow and other ITSM platforms, so tickets for joiners, movers and leavers can be created automatically.</p></section>
 </Site>
+<style is:global>
+  .tile-name { color: #0D3270; font-size: 1.2rem; font-weight: 700; text-align: center; }
+</style>

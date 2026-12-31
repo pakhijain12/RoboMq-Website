@@ -26,7 +26,7 @@ const groups = [["address-book", "Your directory"], ["headset", "Your service de
     {more === "industries" && <Industries items={industries} />}
     {more === "resources" && <ul class="mx three">{tools.map(([i, t, d, h]) => <li><a class="card side" href={h} {...out(h)}><span><Icon name={i} /></span><div><h2>{t}</h2><p>{d}</p></div></a></li>)}</ul>}
     {more === "blog" && <a class="feature" href={post + posts[0].slug}><div><h2>RoboMQ Hire2Retire Featured in KuppingerCole Executive View</h2><p class="go">Read the featured post</p></div><Icon name="newspaper" /></a>}
-    {more === "how-to" && <ul class="mx three">{groups.map(([i, t]) => <li class="card"><Icon name={i} /><h2>{t}</h2><ul class="lines">{guides.filter((g) => g.group === t).map((g) => <li><a href={`${base}/how-to/${g.slug}`}>{g.title}</a></li>)}</ul></li>)}</ul>}
+    {more === "how-to" && <ul class="mx three">{groups.map(([i, t]) => <li class="card"><Icon name={i} /><h2>{t}</h2><ul class="lines">{guides.filter((g) => g.group === t).map((g) => <li><a href={`${base}/how-to/${g.slug}`}>{g.title}</a></li>)}{t === "Your service desk" && ["Zendesk", "InvGate"].map((n) => <li><a href={`${base}/contact`}>{n}<small>Ask us</small></a></li>)}</ul></li>)}</ul>}
   </div></section>
   {more === "blog" && <section class="band"><div class="wrap"><h2>More to read</h2><ul class="mx three">{posts.slice(1).map(({ title: t, slug: p }) => <li><a class="card" href={post + p}><h3>{t}</h3></a></li>)}</ul></div></section>}
   {more === "how-to" && <section class="wrap desk pale"><h2>Looking for something else?</h2><p><a href={`${base}/contact`}>Talk to a specialist</a> about your own setup.</p></section>}
@@ -40,7 +40,7 @@ const groups = [["address-book", "Your directory"], ["headset", "Your service de
   .band { margin-top: clamp(3.5rem, 6vw, 5.5rem); padding-block: clamp(3rem, 5vw, 4.5rem); background: #EDF4FC; } .band .mx { margin-top: 1.75rem; } .band .go { margin-top: 1.5rem; }
   .feature { display: flex; justify-content: space-between; align-items: center; gap: 2rem; margin-top: clamp(2rem, 3.5vw, 3rem); padding: clamp(1.75rem, 4vw, 3.25rem); border-radius: 2rem; background: #0D3270; text-decoration: none; box-shadow: 0 2rem 3.5rem -1.75rem #0D3270b3; }
   .feature h2 { max-width: 19em; color: #fff; } .feature .go { margin-top: .75rem; color: #fff; } .feature .icon { stroke: #fff; padding: 0; } .feature:hover .go::after { transform: translateX(.3em); }
-  .lines { margin-top: 1rem; } .lines li { border-top: 1px solid #D8E2F6; } .lines a { display: flex; justify-content: space-between; padding: .75rem 0; color: #0D3270; font-weight: 600; text-decoration: none; } .lines a::after { content: "→"; color: #0F6DB4; transition: transform .3s; } .lines a:hover::after { transform: translateX(.25rem); } .lines a:hover { color: #0F6DB4; }
+  .lines { margin-top: 1rem; } .lines small { margin-left: auto; margin-right: .75rem; color: #56657F; font-size: .9rem; } .lines li { border-top: 1px solid #D8E2F6; } .lines a { display: flex; justify-content: space-between; padding: .75rem 0; color: #0D3270; font-weight: 600; text-decoration: none; } .lines a::after { content: "→"; color: #0F6DB4; transition: transform .3s; } .lines a:hover::after { transform: translateX(.25rem); } .lines a:hover { color: #0F6DB4; }
   @media (max-width: 62rem) { .four { grid-template-columns: repeat(2, 1fr); } .three { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 26rem) { .four { gap: .75rem; } .four .card { padding: 1.1rem; } .four h2 { font-size: 1rem; } }
 </style>
