@@ -1,4 +1,5 @@
 ---
+import Banner from "../../h2r/components/Banner.astro";
 import Site from "../../h2r/layouts/Site.astro";
 import Icon from "../../h2r/components/Icon.astro";
 import systems from "../../h2r/data/systems.json";
@@ -15,7 +16,7 @@ const env = [["server", "On‑site Active Directory"], ["cloud", "Cloud-only Ent
 const leave = ["Accounts", "Security groups and distribution lists", "MFA and active sessions", "Personal mailbox, converted to shared", "OneDrive files, moved to the manager", "Physical access, through a ticket"].map((t) => [t, 0]);
 ---
 <Site title="How Hire2Retire works" page="how-it-works">
-  <section class="top"><div class="wrap split"><h1><span>One change in HR,</span> <span>the right access in IT</span></h1><p class="lead">Hire2Retire is a no-code platform that keeps your identity system in step with your HR system.</p></div></section>
+  <section class="top"><div class="wrap"><Banner show="link" from={["id-card", "HR record"]} mid="logo" to={["key-round", "IT access"]}><h1><span>One change in HR,</span> <span>the right access in IT</span></h1><p class="lead">Hire2Retire is a no-code platform that keeps your identity system in step with your HR system.</p></Banner></div></section>
   <section class="wrap" style="margin-top:clamp(3rem,6vw,5rem)">
     <ul class="stack">{stages.map(([c, t, d, s]) => <li class={c}><div><h3>{t}</h3><p class="p">{d}</p></div><div class="mini">{s ? <Switches items={s} /> : <ul class="sws"><li>Status in HR<span>On leave</span></li><li>Handled by<span>Hire2Retire</span></li></ul>}</div></li>)}</ul>
   </section>

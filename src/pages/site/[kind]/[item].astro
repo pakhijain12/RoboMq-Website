@@ -1,4 +1,5 @@
 ---
+import Banner from "../../../h2r/components/Banner.astro";
 import Site from "../../../h2r/layouts/Site.astro";
 import Icon from "../../../h2r/components/Icon.astro";
 import { base } from "../../../h2r/data/site";
@@ -18,8 +19,8 @@ const story = stories.find(([s]) => s === item.slug);
 <Site title={`${item.title} | RoboMQ`} page={kind}>
   <section class="top"><div class="wrap">
     <a class="dback" href={`${base}/${kind}`}>{words[0]}</a>
-    <div class="split"><h1>{kind === "industries" ? `Hire2Retire for ${item.title}` : item.title}</h1><p class="lead">{item.lead ?? "Every change in HR updates accounts and access by itself."}</p></div>
-    {item.date && <p class="ddate">{item.date}</p>}
+    {kind === "industries" ? <div class="split"><h1>Hire2Retire for {item.title}</h1><p class="lead">Every change in HR updates accounts and access by itself.</p></div>
+      : <Banner show="icon" icon={item.icon ?? "book-open"}><h1>{item.title}</h1><p class="lead">{item.lead}</p>{item.date && <p class="ddate">{item.date}</p>}</Banner>}
     {kind === "industries" ? <ul class="dsteps">{steps.map(([i, t, d]) => <li><Icon name={i} /><h3>{t}</h3><p>{d}</p></li>)}</ul>
       : <div class="dbox"><h2>{words[1]}</h2><ul>{item.points.map((p) => <li><Icon name="check" /><p>{p}</p></li>)}</ul></div>}
     {kind === "webinars" && <div class="dask"><h3>Want to watch this session?</h3><a class="btn" href={`${base}/contact`}>Ask for the recording</a></div>}

@@ -1,4 +1,5 @@
 ---
+import Banner from "./Banner.astro";
 import Site from "../layouts/Site.astro";
 import Icon from "./Icon.astro";
 import { base, email } from "../data/site";
@@ -11,6 +12,7 @@ const top = {
   "roi-calculator": ["What could automation save you?", "Enter your own numbers. The result updates as you type."],
   "video-guide": ["Watch Hire2Retire work", "A short guide to what happens when HR makes a change."],
 }[page];
+const banner = { news: { show: "badges" } }[page];
 const types = [["megaphone", "Refer or resell", "Introduce customers and earn a referral bonus, or sell RoboMQ as a reseller."], ["wrench", "System integrators", "Use RoboMQ to build business solutions for your clients."], ["puzzle-piece", "OEM and technology", "Bring RoboMQ together with your own product."]];
 const offer = [["address-book", "HR systems", "ADP, Workday, UKG, Paylocity and more"], ["fingerprint", "Identity", "Active Directory, Entra ID and Google Workspace"], ["headset", "Service desks", "ServiceNow, Jira, Freshservice and more"]];
 const stores = [["Microsoft AppSource", "https://appsource.microsoft.com/en/marketplace/apps?search=RoboMQ"], ["Azure Marketplace", "https://azuremarketplace.microsoft.com/en-au/marketplace/apps?search=RoboMQ"]];
@@ -23,7 +25,7 @@ const ext = (h) => (h.startsWith("http") ? tab : {});
 ---
 <Site title={`${top[0]} | RoboMQ`} page={page}>
   <section class="top"><div class="wrap">
-    <div class="split"><h1>{top[0]}</h1><p class="lead">{top[1]}</p></div>
+    {banner ? <Banner {...banner}><h1>{top[0]}</h1><p class="lead">{top[1]}</p></Banner> : <div class="split"><h1>{top[0]}</h1><p class="lead">{top[1]}</p></div>}
 
     {page === "partners" && <><ul class="x3 ex">{types.map(([i, t, d]) => <li class="xc"><span><Icon name={i} /></span><h3>{t}</h3><p>{d}</p></li>)}</ul>
       <div class="xbar"><h3>Tell us how you would like to work together</h3><a class="btn" href={`mailto:${email}?subject=RoboMQ%20partnership`}>Become a partner</a></div></>}

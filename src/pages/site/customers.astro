@@ -1,10 +1,11 @@
 ---
+import Banner from "../../h2r/components/Banner.astro";
 import Site from "../../h2r/layouts/Site.astro";
 import Numbers from "../../h2r/components/Numbers.astro";
 import Reviews from "../../h2r/components/Reviews.astro";
 ---
 <Site title="Hire2Retire customers" page="customers">
-  <section class="top"><div class="wrap split"><h1><span>Real teams,</span> <span>real savings</span></h1><p class="lead">How three companies run their workforce lifecycle with Hire2Retire.</p></div></section>
+  <section class="top"><div class="wrap"><Banner show="quote"><h1><span>Real teams,</span> <span>real savings</span></h1><p class="lead">How three companies run their workforce lifecycle with Hire2Retire.</p></Banner></div></section>
   <section class="wrap" style="margin-top:clamp(3rem,6vw,5rem)">
     <article class="story pale"><img src="/h2r/topgolf.jpg" alt="Topgolf venue lit up at dusk" width="547" height="365" /><div><h2>Topgolf saves</h2><strong>$700K+</strong><p>By automating workforce lifecycle and identity provisioning.</p></div></article>
     <article class="story flip pale"><img src="/h2r/suntex.webp" alt="Boats docked at a marina at sunset" width="756" height="405" /><div><h2>Suntex Marinas moves forward</h2><p>Suntex connected ADP with ServiceNow. When an employee leaves, a ticket to remove their physical access is created automatically.</p></div></article>

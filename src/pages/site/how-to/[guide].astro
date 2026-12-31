@@ -1,4 +1,5 @@
 ---
+import Banner from "../../../h2r/components/Banner.astro";
 import Site from "../../../h2r/layouts/Site.astro";
 import Icon from "../../../h2r/components/Icon.astro";
 import { base } from "../../../h2r/data/site";
@@ -10,7 +11,7 @@ const next = [1, 2, 3].map((k) => same[(n + k) % same.length]);
 <Site title={`${g.title} setup guide | RoboMQ`} page="how-to">
   <section class="top"><div class="wrap">
     <a class="gback" href={`${base}/how-to`}>All guides</a>
-    <div class="split"><h1>Connect Hire2Retire to {g.title}</h1><p class="lead">{g.lead}</p></div>
+    <Banner show="link" from={["logo", ""]} to={["plug", g.title]}><h1>Connect Hire2Retire to {g.title}</h1><p class="lead">{g.lead}</p></Banner>
     <div class="gd">
       <aside><h2>Before you start</h2><ul>{g.need.map((x) => <li><Icon name="check" /><p>{x}</p></li>)}</ul></aside>
       <div><h2>Set it up</h2><ol>{g.steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol></div>

@@ -1,4 +1,5 @@
 ---
+import Banner from "../../h2r/components/Banner.astro";
 import Site from "../../h2r/layouts/Site.astro";
 import Icon from "../../h2r/components/Icon.astro";
 import Industries from "../../h2r/components/Industries.astro";
@@ -15,12 +16,13 @@ const top = {
   blog: ["Ideas for HR and IT teams", "Product news, identity guides and lessons from the field."],
   "how-to": ["Connect Hire2Retire to your systems", "Step-by-step guides for the directory and service desk you already use."],
 }[more];
+const banner = { resources: { show: "play" }, "how-to": { show: "list", label: "How set-up works", items: [["address-book", "Connect your HR system"], ["fingerprint", "Connect your identity platform"], ["workflow", "Map the fields"]] } }[more];
 const tools = [["presentation", "Webinars", "Real customer use cases, on demand.", webinars], ["quotes", "Case studies", "How our customers use Hire2Retire.", base + "/customers"], ["circle-play", "Video guide", "A guided look at Hire2Retire.", base + "/video-guide"], ["newspaper", "News & Press", "The latest from RoboMQ.", base + "/news"], ["video", "YouTube", "Watch our channel.", "https://www.youtube.com/channel/UCbgGrNg27jzB1z2uuT1FzKw"], ["book-open", "Setup guides", "Step-by-step guides for your team.", base + "/how-to"]];
 const groups = [["address-book", "Your directory"], ["headset", "Your service desk"], ["user-list", "Recruiting and onboarding"]];
 ---
 <Site title={`${top[0]} | RoboMQ`} page={more}>
   <section class="top"><div class="wrap">
-    <div class="split"><h1>{top[0]}</h1><p class="lead">{top[1]}</p></div>
+    {banner ? <Banner {...banner}><h1>{top[0]}</h1><p class="lead">{top[1]}</p></Banner> : <div class="split"><h1>{top[0]}</h1><p class="lead">{top[1]}</p></div>}
     {more === "industries" && <Industries items={industries} />}
     {more === "resources" && <ul class="mx three">{tools.map(([i, t, d, h]) => <li><a class="card side" href={h} {...out(h)}><span><Icon name={i} /></span><div><h2>{t}</h2><p>{d}</p></div></a></li>)}</ul>}
     {more === "blog" && <a class="feature" href={post + posts[0].slug}><div><h2>RoboMQ Hire2Retire Featured in KuppingerCole Executive View</h2><p class="go">Read the featured post</p></div><Icon name="newspaper" /></a>}
