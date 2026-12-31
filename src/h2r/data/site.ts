@@ -5,7 +5,6 @@ export const email = "sales@robomq.io";
 export const webinars = base + "/webinars";
 export const login = "https://hire2retire.robomq.io/login";
 export const copilot = base + "/contact"; // TODO: put the real Copilot link here
-export const pages = [["how-it-works", "How it works"], ["hr-systems", "HR systems"], ["customers", "Customers"], ["pricing", "Pricing"], ["about", "About"]];
 // Main menu: [page or full link, name, items in the drop-down]
 export const menu: [string, string, [string, string][]?][] = [
   ["", "Products", [["", "Hire2Retire"], ["how-it-works", "How it works"], ["roi-calculator", "ROI Calculator"], ["video-guide", "Video guide"]]],

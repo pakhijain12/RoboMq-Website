@@ -107,3 +107,10 @@ document.querySelectorAll("#roi").forEach((box) => {
   const get = (k) => Math.max(0, +box.querySelector(`[type=number][data-roi=${k}]`).value || 0), put = (k, v) => { box.querySelector(`[data-out=${k}]`).textContent = "$" + Math.round(v).toLocaleString("en-US"); };
   box.addEventListener("input", (e) => { box.querySelectorAll(`[data-roi=${e.target.dataset.roi}]`).forEach((i) => { if (i === e.target) return; i.value = e.target.value; }); const now = get("people") * get("hours") * get("rate"); put("now", now); put("then", now * .4); put("save", now * .6); });
 });
+
+// Footer lists: always open on a computer, tap to open on a phone
+{
+  const small = matchMedia("(max-width: 48rem)"), lists = document.querySelectorAll(".ft details");
+  const fit = () => lists.forEach((d) => { d.open = !small.matches; d.firstElementChild.tabIndex = small.matches ? 0 : -1; });
+  small.addEventListener("change", fit); fit();
+}
