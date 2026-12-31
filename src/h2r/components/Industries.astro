@@ -1,15 +1,15 @@
 ---
 import Icon from "./Icon.astro";
 import { base } from "../data/site";
-import { hires } from "../data/industries";
+import { hires, brief } from "../data/industries";
 const { items } = Astro.props;
-const list = items.map(([icon, name, slug], n) => ({ icon, name, link: `${base}/industries/${slug}`, role: hires[n] }));
+const list = items.map(([icon, name, slug], n) => ({ icon, name, link: `${base}/industries/${slug}`, role: hires[n], brief: brief[n] }));
 const start = list.findIndex((x) => x.name === "Healthcare"), one = list[start];
 ---
 <div class="wh" data-start={start}>
-  <div class="wh-arc">{list.map((x) => <button type="button" aria-label={x.name} data-link={x.link} data-role={x.role}><span><Icon name={x.icon} /></span><small aria-hidden="true">{x.name}</small></button>)}</div>
+  <div class="wh-arc">{list.map((x) => <button type="button" aria-label={x.name} data-link={x.link} data-role={x.role} data-brief={x.brief}><span><Icon name={x.icon} /></span><small aria-hidden="true">{x.brief}</small></button>)}</div>
   <div class="wh-text">
-    <div class="wh-say"><h2>{one.name}</h2><p>A new <b>{one.role}</b> is added in HR. Their accounts and access are ready for day one.</p></div>
+    <div class="wh-say"><h2>{one.brief}</h2><p>A new <b>{one.role}</b>, ready on day one.</p></div>
     <div class="wh-row"><button type="button" class="wh-go" data-by="-1" aria-label="Previous industry"><Icon name="arrow-right" /></button><a href={one.link}>See this industry</a><button type="button" class="wh-go" data-by="1" aria-label="Next industry"><Icon name="arrow-right" /></button></div>
     <label class="wh-all">Or choose from the list <select>{list.map((x, i) => <option selected={i === start}>{x.name}</option>)}</select></label>
   </div>
@@ -23,7 +23,7 @@ const start = list.findIndex((x) => x.name === "Healthcare"), one = list[start];
   .wh-arc small { position: absolute; left: -70px; top: 46px; width: 140px; color: #44546F; font-size: .9375rem; line-height: 1.25; font-weight: 600; text-wrap: balance; transition: opacity .3s; }
   .wh-arc button:hover span, .wh-arc button:focus-visible span { border-color: #0F6DB4; } .wh-arc .wh-on span { transform: scale(1.55); background: #0F6DB4; border-color: #0F6DB4; box-shadow: 0 0 0 7px #fff, 0 1rem 1.75rem -.25rem #0F6DB473; } main .wh-arc .wh-on .icon { stroke: #fff; } .wh-arc .wh-on small { opacity: 0; }
   .wh-text { position: relative; width: min(27rem, 100%); margin: 0 auto; padding-top: 13.25rem; pointer-events: none; } .wh-text a, .wh-text button, .wh-text label { pointer-events: auto; }
-  .wh-say { min-height: 8.5rem; } .wh-say h2 { margin-inline: -3rem; white-space: nowrap; } .wh-say p { margin-top: .6rem; color: #44546F; font-size: 1.125rem; line-height: 1.5; } .wh-say b { color: #0F6DB4; font-weight: 700; }
+  .wh-say { min-height: 5.5rem; } .wh-say h2 { margin-inline: -3rem; white-space: nowrap; } .wh-say p { margin-top: .6rem; color: #44546F; font-size: 1.125rem; line-height: 1.5; } .wh-say b { color: #0F6DB4; font-weight: 700; }
   .wh-row { display: flex; align-items: center; justify-content: center; gap: .9rem; margin-top: 1rem; } .wh-row a { padding: .95rem 1.75rem; border-radius: 1rem; background: #0D3270; color: #fff; font-weight: 700; text-decoration: none; transition: background .25s; } .wh-row a:hover { background: #0F6DB4; }
   .wh-go { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 2px solid #C9DBF1; border-radius: 50%; background: #fff; cursor: pointer; transition: border-color .25s; } .wh-go:hover { border-color: #0F6DB4; } main .wh-go .icon { width: 24px; height: 24px; stroke: #0D3270; stroke-width: 2; } .wh-go[data-by="-1"] .icon { transform: scaleX(-1); }
   .wh-all { display: block; margin-top: 1.4rem; color: #44546F; font-size: 1rem; } .wh-all select { max-width: 100%; padding: .4rem .2rem; border: 0; border-bottom: 2px solid #0F6DB4; border-radius: 0; background: none; color: #0F6DB4; font: inherit; font-weight: 700; cursor: pointer; }
@@ -42,7 +42,7 @@ const start = list.findIndex((x) => x.name === "Healthcare"), one = list[start];
         const d = ((i - now + n + n / 2) % n) - n / 2, far = Math.abs(d) > reach;
         b.style.setProperty("--d", d); b.style.opacity = far ? 0 : 1; b.style.visibility = far ? "hidden" : "visible"; b.classList.toggle("wh-on", !d);
       });
-      const b = icons[now]; $("h2").textContent = b.getAttribute("aria-label"); $("p b").textContent = b.dataset.role; $(".wh-row a").href = b.dataset.link; pick.selectedIndex = now;
+      const b = icons[now]; $("h2").textContent = b.dataset.brief; $("p b").textContent = b.dataset.role; $(".wh-row a").href = b.dataset.link; pick.selectedIndex = now;
       say.classList.remove("wh-new"); void say.offsetWidth; say.classList.add("wh-new");
     };
     // turns by itself until someone uses it
